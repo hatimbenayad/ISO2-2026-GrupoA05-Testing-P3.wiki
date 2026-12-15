@@ -12,7 +12,7 @@ This repository forms part of **Delivery 2 (Theoretical Exercise 2 & Testing Pra
 | :--- | :--- | :---: | :--- | :---: | :---: |
 | **Step 1** | **Program Implementation**<br>Sensor model, priority irrigation engine, enum modes, CLI | **Pair 3** | Berke Taha Özdemir (`@berquepica`)<br>Beyza Nur Balota (`@beyzabalota1`) | `develop` | Completed |
 | **Step 2** | **Test Case Design (TW.02.01)**<br>Theory report `ISO2-2026-GrupoA05-Testing-P3.pdf` (Q1–Q10 + PICT + mutation analysis) | **Pair 1** | Hatim Ben Ayad (`@hatimbenayad`)<br>Felipe Dionisio (`@Felipe-Dionisio`) | PDF Report | Completed |
-| **Step 3** | **JUnit 5 & JaCoCo Implementation**<br>Automated test suite achieving $\ge 80\%$ line coverage | **Pair 2** | Mina Özdoğan (`@minaOZ`)<br>Ayça Görgülü (`@aycagorgulu0`) | `hotfix` | **Completed (96.88% Line / 100% Branch)** |
+| **Step 3** | **JUnit 5 & JaCoCo Implementation**<br>Sections 6–9 of the test design (Each Choice, Pairwise, Decision Coverage, MC/DC) achieving $\ge 80\%$ line coverage | **Pair 2** | Mina Özdoğan (`@minaOZ`)<br>Ayça Görgülü (`@aycagorgulu0`) | `hotfix` | **Completed (95 tests, 96.88% Line / 100% Branch)** |
 
 ---
 
@@ -46,9 +46,12 @@ This repository forms part of **Delivery 2 (Theoretical Exercise 2 & Testing Pra
   * `IrrigationController.java`
   * `cli/GreenhouseCLI.java`
 * **Tests (`hotfix`):**
-  * `IrrigationControllerTest.java` (17 tests — `MC01–MC16` + `EV05` `-40.0`, killing 18/18 mutants from the P3 PDF)
-  * `SensorReadingTest.java` (8 tests — `EQ01–EQ02`, `EQ04–EQ09` `equals`/`hashCode` contract including `rainForecastedWithin24Hours`)
-  * `cli/GreenhouseCLITest.java` (6 tests — `CL1–CL5` redirected stdin/stdout/stderr cases + early-EOF `NoSuchElementException` defect test)
+  * `IrrigationControllerTest.java` (17 tests — MC/DC `MC01–MC16` (§9) + `EV05` `-40.0`, killing 18/18 mutants from the P3 PDF) — Mina
+  * `IrrigationControllerEachChoiceTest.java` (33 tests — Each Choice `EC01–EC12` (Table 5) and `EV01–EV22` (Table 6), §6; `EV05` stays in `IrrigationControllerTest`) — Mina
+  * `IrrigationControllerPairwiseTest.java` (20 tests — Pairwise `PA01–PA20` built with the class algorithm, §7; `PW01–PW12` is only the PICT cross-check) — Ayça
+  * `IrrigationControllerDecisionCoverageTest.java` (11 tests — Decision Coverage `DC01–DC11` (Table 12), §8.1) — Ayça
+  * `SensorReadingTest.java` (8 tests — `EQ01–EQ02`, `EQ04–EQ09` `equals`/`hashCode` contract including `rainForecastedWithin24Hours`) — Ayça
+  * `cli/GreenhouseCLITest.java` (6 tests — `CL1–CL5` redirected stdin/stdout/stderr cases + early-EOF `NoSuchElementException` defect test) — Ayça
 
 ---
 
@@ -61,9 +64,9 @@ This repository forms part of **Delivery 2 (Theoretical Exercise 2 & Testing Pra
 
 ## Step 3 Verification Results (`hotfix` — Surefire & JaCoCo)
 
-Executed via `mvn clean verify` on branch `hotfix` (commit `5657cc1`, JUnit Jupiter `5.10.2`, JaCoCo `0.8.12`, minimum line coverage gate `80%`):
+Executed via `mvn clean verify` on branch `hotfix` (commit `3b32e07`, JUnit Jupiter `5.10.2`, JaCoCo `0.8.12`, minimum line coverage gate `80%`):
 
-* **Tests Run:** **31 tests** (`0` failures, `0` errors, `0` skipped)
+* **Tests Run:** **95 tests** (`0` failures, `0` errors, `0` skipped)
 * **Build Status:** **BUILD SUCCESS** (`All coverage checks have been met.`)
 
 | Class | Instructions Covered | Branches Covered | Lines Covered | Methods Covered |
